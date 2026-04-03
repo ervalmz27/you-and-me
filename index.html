@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Untuk Kamu</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #0d0010;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    /* ── Starfield ── */
+    #stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    #stars span {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle var(--d, 3s) infinite alternate;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      to { opacity: var(--o, .8); }
+    }
+
+    /* ── Floating hearts ── */
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .heart {
+      position: absolute;
+      bottom: -60px;
+      font-size: var(--s, 24px);
+      animation: floatUp var(--dur, 6s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg);   opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: .6; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ── Card ── */
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(255,215,0,.08);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,215,0,.2);
+      border-radius: 28px;
+      padding: 52px 44px 44px;
+      max-width: 560px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(255,165,0,.2), 0 0 120px rgba(255,215,0,.1);
+      animation: popIn .9s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.8) translateY(40px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .big-heart {
+      font-size: 64px;
+      display: block;
+      animation: pulse 1.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 16px #FFD700);
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.15); }
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 6vw, 3rem);
+      margin: 18px 0 10px;
+      background: linear-gradient(135deg, #FFD700, #FFA500, #FF8C00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: .9rem;
+      color: rgba(255,255,255,.55);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .message {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,.85);
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 24px;
+      margin-bottom: 28px;
+    }
+
+    /* ── Typewriter ── */
+    .typewriter {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+      color: #FFD700;
+      min-height: 2rem;
+      margin-bottom: 32px;
+    }
+
+    /* ── Button ── */
+    .btn {
+      display: inline-block;
+      padding: 14px 38px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #FFA500, #FFD700);
+      color: #1a1a1a;
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 4px 24px rgba(255,165,0,.45);
+      transition: transform .2s, box-shadow .2s;
+      text-decoration: none;
+    }
+    .btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 8px 32px rgba(255,165,0,.6);
+    }
+
+    /* ── Petals ── */
+    .petals { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+    .petal {
+      position: absolute;
+      top: -30px;
+      width: 12px; height: 18px;
+      border-radius: 50% 0 50% 0;
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      opacity: .7;
+      animation: fallPetal var(--pd, 8s) linear infinite;
+      animation-delay: var(--pdelay, 0s);
+    }
+    @keyframes fallPetal {
+      0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: .8; }
+      50%  { transform: translateY(50vh) rotate(180deg) translateX(40px); opacity: .6; }
+      100% { transform: translateY(110vh) rotate(360deg) translateX(-20px); opacity: 0; }
+    }
+
+    /* ── Media Gallery ── */
+    .media-section {
+      position: relative;
+      z-index: 10;
+      width: 95%;
+      max-width: 900px;
+      margin-top: 52px;
+      padding: 44px;
+      background: rgba(255,215,0,.08);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,215,0,.15);
+      border-radius: 28px;
+      box-shadow: 0 0 60px rgba(255,165,0,.15);
+      animation: slideUp .9s cubic-bezier(.22,1,.36,1) .3s both;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .media-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: #FFD700;
+      text-align: center;
+      margin-bottom: 32px;
+      text-shadow: 0 0 20px rgba(255,165,0,.4);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .media-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: rgba(20,20,40,.6);
+      border: 1px solid rgba(255,215,0,.2);
+      transition: transform .3s, box-shadow .3s;
+      cursor: pointer;
+    }
+    .media-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(255,165,0,.4);
+    }
+
+    .media-item video,
+    .media-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(135deg, rgba(255,165,0,.8), rgba(255,215,0,.8));
+      color: #1a1a1a;
+      padding: 12px;
+      text-align: center;
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+    }
+
+    .music-player {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: rgba(255,215,0,.1);
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,215,0,.2);
+    }
+
+    .music-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFA500, #FFD700);
+      border: none;
+      color: #1a1a1a;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(255,165,0,.4);
+      transition: transform .2s;
+    }
+    .music-btn:hover {
+      transform: scale(1.1);
+    }
+    .music-btn:active {
+      transform: scale(0.95);
+    }
+
+    .music-info {
+      flex: 1;
+      text-align: center;
+      color: rgba(255,255,255,.7);
+      font-size: .9rem;
+    }
+
+    .volume-control {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(0,0,0,.3);
+      padding: 8px 16px;
+      border-radius: 20px;
+    }
+
+    .volume-control input {
+      width: 100px;
+      cursor: pointer;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative; z-index: 10;
+      margin-top: 24px;
+      font-size: .75rem;
+      color: rgba(255,255,255,.3);
+      letter-spacing: .08em;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Stars -->
+<div id="stars"></div>
+
+<!-- Floating hearts -->
+<div class="hearts" id="heartsContainer"></div>
+
+<!-- Falling petals -->
+<div class="petals" id="petalsContainer"></div>
+
+<!-- Main card -->
+<div class="card">
+  <span class="big-heart">&#10084;&#65039;</span>
+  <h1>Untuk Kamu, Cintaku</h1>
+  <p class="subtitle">— selalu & selamanya —</p>
+
+  <div class="message">
+    Setiap hari bersamamu terasa seperti halaman terbaik dari sebuah cerita indah.
+    Kamu bukan sekadar bagian dari hidupku — kamu <em>alasannya</em>.<br><br>
+    Terima kasih sudah hadir, sudah bertahan, dan sudah menjadi rumah
+    yang selalu kurindukan.
+  </div>
+
+  <div class="typewriter" id="typewriter"></div>
+
+  <button class="btn" onclick="showSurprise()">Klik untuk kejutan &#127873;</button>
+</div>
+
+<!-- Media Gallery Section -->
+<div class="media-section">
+  <h2 class="media-title">✨ Momen Bersamamu ✨</h2>
+  
+  <div class="gallery" id="galleryContainer">
+    <div class="media-item">
+      <img src="WhatsApp Image 2026-04-03 at 10.02.27.jpeg" alt="Foto kenangan">
+      <div class="media-label">📸 Foto Kenangan</div>
+    </div>
+    <div class="media-item">
+      <video controls style="background: #000;">
+        <source src="WhatsApp Video 2026-04-03 at 10.02.18.mp4" type="video/mp4">
+      </video>
+      <div class="media-label">🎬 Video 1</div>
+    </div>
+    <div class="media-item">
+      <video controls style="background: #000;">
+        <source src="WhatsApp Video 2026-04-03 at 10.02.27.mp4" type="video/mp4">
+      </video>
+      <div class="media-label">🎬 Video 2</div>
+    </div>
+  </div>
+
+  <div class="music-player">
+    <button class="music-btn" id="musicToggle" onclick="toggleMusic()">🎵</button>
+    <div class="music-info">
+      <div id="songName">🎵 Bahagia Lagi - Piche Kota</div>
+      <div style="font-size: .8rem; color: rgba(255,255,255,.5);">Semoga selalu bahagia bersama</div>
+    </div>
+    <div class="volume-control">
+      <span style="font-size: .8rem;">🔊</span>
+      <input type="range" id="volumeControl" min="0" max="100" value="50" onchange="setVolume(this.value)">
+    </div>
+  </div>
+</div>
+
+<footer>dibuat dengan &hearts; hanya untukmu</footer>
+
+<!-- Hidden Audio Element -->
+<audio id="backgroundMusic" loop>
+  <source src="Piche Kota - Bahagia Lagi (Official Lyric Video) [YV0Fhjp1ugQ].mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  /* ── Stars ── */
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 160; i++) {
+    const s = document.createElement('span');
+    const size = Math.random() * 2.5 + .5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      top:${Math.random()*100}%;
+      left:${Math.random()*100}%;
+      --d:${(Math.random()*4+2).toFixed(1)}s;
+      --o:${(Math.random()*.7+.3).toFixed(2)};
+      animation-delay:${(Math.random()*5).toFixed(1)}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  /* ── Hearts ── */
+  const heartsContainer = document.getElementById('heartsContainer');
+  const heartEmojis = ['❤️','💕','💖','💗','💓','💞','🩷'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    h.style.cssText = `
+      left:${Math.random()*100}%;
+      --s:${Math.floor(Math.random()*22+14)}px;
+      --dur:${(Math.random()*6+5).toFixed(1)}s;
+      --delay:${(Math.random()*8).toFixed(1)}s;
+    `;
+    heartsContainer.appendChild(h);
+  }
+
+  /* ── Petals ── */
+  const petalsContainer = document.getElementById('petalsContainer');
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      --pd:${(Math.random()*6+7).toFixed(1)}s;
+      --pdelay:${(Math.random()*8).toFixed(1)}s;
+    `;
+    petalsContainer.appendChild(p);
+  }
+
+  /* ── Typewriter ── */
+  const quotes = [
+    '"Kamu adalah puisi terbaik yang pernah kubaca."',
+    '"Cintamu adalah rumah yang selalu kucari."',
+    '"Bersamamu, dunia terasa lebih hangat."',
+    '"Kamu alasan senyumku setiap pagi."',
+    '"Aku memilihmu, hari ini dan selamanya."',
+  ];
+  let qi = 0, ci = 0, deleting = false;
+  const tw = document.getElementById('typewriter');
+  function type() {
+    const current = quotes[qi];
+    if (!deleting) {
+      tw.textContent = current.slice(0, ++ci);
+      if (ci === current.length) { deleting = true; setTimeout(type, 2200); return; }
+    } else {
+      tw.textContent = current.slice(0, --ci);
+      if (ci === 0) { deleting = false; qi = (qi+1) % quotes.length; }
+    }
+    setTimeout(type, deleting ? 38 : 68);
+  }
+  type();
+
+  /* ── Surprise button ── */
+  const surprises = [
+    '🌹 Kamu satu-satunya yang membuatku tersenyum tanpa alasan.',
+    '🦋 Setiap detik bersamamu adalah kenangan yang ingin kusimpan.',
+    '🌙 Bahkan bintang pun iri melihat caramu bersinar.',
+    '💌 Aku selalu memilihmu, dalam setiap versi hidupku.',
+    '🌸 Kamu adalah jawaban dari doa yang bahkan belum sempat kuucapkan.',
+  ];
+  let si = 0;
+  function showSurprise() {
+    const msg = surprises[si % surprises.length];
+    si++;
+    const box = document.createElement('div');
+    box.style.cssText = `
+      position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(0);
+      background:linear-gradient(135deg,#ff4080,#c040fb);
+      color:#fff; padding:28px 36px; border-radius:20px;
+      font-family:'Dancing Script',cursive; font-size:1.3rem;
+      text-align:center; max-width:340px; z-index:999;
+      box-shadow:0 8px 40px rgba(255,64,128,.5);
+      transition:transform .4s cubic-bezier(.22,1,.36,1);
+    `;
+    box.textContent = msg;
+    document.body.appendChild(box);
+    requestAnimationFrame(() => { box.style.transform = 'translate(-50%,-50%) scale(1)'; });
+    setTimeout(() => {
+      box.style.transform = 'translate(-50%,-50%) scale(0)';
+      setTimeout(() => box.remove(), 400);
+    }, 2800);
+  }
+
+  /* ── Music Control ── */
+  const audio = document.getElementById('backgroundMusic');
+  const musicToggle = document.getElementById('musicToggle');
+  let isPlaying = false;
+
+  function toggleMusic() {
+    if (isPlaying) {
+      audio.pause();
+      musicToggle.textContent = '🎵';
+      isPlaying = false;
+    } else {
+      audio.play().catch(e => console.log('Autoplay prevented:', e));
+      musicToggle.textContent = '⏸️';
+      isPlaying = true;
+    }
+  }
+
+  function setVolume(value) {
+    audio.volume = value / 100;
+  }
+
+  // Set initial volume
+  audio.volume = 0.5;
+
+  // Auto-play dengan volume rendah
+  audio.volume = 0.3;
+  audio.play().catch(() => {
+    // Browser tidak memungkinkan autoplay, tunggu user interaction
+    console.log('Autoplay dimulai saat user berinteraksi');
+  });
+  isPlaying = true;
+  musicToggle.textContent = '⏸️';
+</script>
+</body>
+</html>
